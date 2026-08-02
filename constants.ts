@@ -11,8 +11,8 @@ export const NAV_LINKS = [
 export const LEGAL_INFO = {
   companyName: 'Aptura',
   legalEntityName: '[LEGAL ENTITY NAME]',
-  supportEmail: '[SUPPORT EMAIL]',
-  mailingAddress: '[MAILING ADDRESS]',
+  supportEmail: 'support@apturapm.com',
+  mailingAddress: 'Available upon request.',
   smsProgramName: 'Aptura Property Management Messaging',
   lastUpdated: 'August 2, 2026',
   privacyPath: '/legal/privacy',
