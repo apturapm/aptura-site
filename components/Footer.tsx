@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { LEGAL_LINKS } from '../constants';
 
 const SocialIcon: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
   <a href={href} className="text-brand-muted-text hover:text-brand-primary transition-colors" target="_blank" rel="noopener noreferrer">
@@ -46,8 +47,11 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-sm font-semibold text-brand-foreground tracking-wider uppercase">Legal</h3>
             <ul className="mt-4 space-y-4">
-              <li><Link to="#" className="text-base text-brand-muted-text hover:text-brand-foreground">Privacy Policy</Link></li>
-              <li><Link to="#" className="text-base text-brand-muted-text hover:text-brand-foreground">Terms of Service</Link></li>
+              {LEGAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link to={link.href} className="text-base text-brand-muted-text hover:text-brand-foreground">{link.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
