@@ -5,6 +5,27 @@ export const NAV_LINKS = [
   { href: '/about', label: 'About Us' },
 ];
 
+// Editable legal/company placeholders. Update these values here rather than
+// in individual legal pages. Bracketed values are placeholders and must be
+// filled in with real company details before the legal pages go live.
+export const LEGAL_INFO = {
+  companyName: 'Aptura',
+  legalEntityName: '[LEGAL ENTITY NAME]',
+  supportEmail: '[SUPPORT EMAIL]',
+  mailingAddress: '[MAILING ADDRESS]',
+  smsProgramName: 'Aptura Property Management Messaging',
+  lastUpdated: 'August 2, 2026',
+  privacyPath: '/legal/privacy',
+  termsPath: '/legal/terms',
+  smsPath: '/legal/sms',
+};
+
+export const LEGAL_LINKS = [
+  { href: LEGAL_INFO.privacyPath, label: 'Privacy Policy' },
+  { href: LEGAL_INFO.termsPath, label: 'Terms of Service' },
+  { href: LEGAL_INFO.smsPath, label: 'SMS Terms' },
+];
+
 export const FEATURES = [
     {
       icon: 'UserGroupIcon',
