@@ -71,9 +71,9 @@ const SmsTerms: React.FC = () => {
         <p>
           The exact SMS consent checkbox and disclosure shown on Aptura's sign-up form is publicly viewable,
           without an account or invitation, at{' '}
-          <Link to={LEGAL_INFO.smsOptInPath} className="text-brand-primary hover:text-brand-primary-hover font-medium">
+          <a href={LEGAL_INFO.smsOptInPath} className="text-brand-primary hover:text-brand-primary-hover font-medium">
             {LEGAL_INFO.smsOptInPath}
-          </Link>{' '}
+          </a>{' '}
           and on the{' '}
           <Link to="/contact" className="text-brand-primary hover:text-brand-primary-hover font-medium">waitlist sign-up form</Link>.
           The checkbox is unchecked by default and consent is never required to submit either form.
