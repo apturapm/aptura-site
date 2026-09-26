@@ -67,23 +67,17 @@ const SmsTerms: React.FC = () => {
         </p>
       </LegalSection>
 
-      <LegalSection id="example-disclosure" title="Example Opt-In Disclosure">
+      <LegalSection id="example-disclosure" title="Live Opt-In Disclosure">
         <p>
-          The text below is an <span className="font-medium text-brand-foreground">implementation example</span> of
-          the opt-in disclosure shown next to the SMS consent checkbox in Aptura's product. It is provided
-          for illustration only and is not a live or submittable form on this page.
+          The exact SMS consent checkbox and disclosure shown on Aptura's sign-up form is publicly viewable,
+          without an account or invitation, at{' '}
+          <Link to={LEGAL_INFO.smsOptInPath} className="text-brand-primary hover:text-brand-primary-hover font-medium">
+            {LEGAL_INFO.smsOptInPath}
+          </Link>{' '}
+          and on the{' '}
+          <Link to="/contact" className="text-brand-primary hover:text-brand-primary-hover font-medium">waitlist sign-up form</Link>.
+          The checkbox is unchecked by default and consent is never required to submit either form.
         </p>
-        <blockquote className="border-l-4 border-brand-primary bg-brand-secondary-bg rounded-r-lg p-4 italic text-brand-foreground">
-          "I agree to receive recurring transactional and operational text messages from Aptura regarding
-          my property-management account, including maintenance updates, scheduling, payment reminders,
-          account notifications, and security messages. Message frequency varies. Message and data rates
-          may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase or
-          service. See Aptura's SMS Terms and Privacy Policy."
-        </blockquote>
-        <div className="flex items-start gap-2 pt-1" aria-hidden="true">
-          <input type="checkbox" disabled checked={false} className="mt-1 h-4 w-4 rounded border-brand-border" />
-          <span className="text-sm">Example checkbox shown unchecked by default, as required for opt-in consent.</span>
-        </div>
       </LegalSection>
 
       <LegalSection id="contact" title="Contact Us">

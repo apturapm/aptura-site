@@ -68,13 +68,19 @@ function doPost(e) {
     }
     
     // Prepare the row data matching your sheet columns
-    // Columns: Full_Name, Email_Address, Role, Number_Units
+    // Columns: Full_Name, Email_Address, Phone, Role, Number_Units,
+    //          SMS_Opt_In, SMS_Opt_In_At, Consent_Source, Consent_Version, Timestamp
     const rowData = [
-      data.name || '',           // Full_Name (Column A)
-      data.email || '',          // Email_Address (Column B)
-      data.role || '',           // Role (Column C)
-      data.units || '',          // Number_Units (Column D)
-      new Date().toISOString()   // Optional: Timestamp (Column E)
+      data.name || '',                 // Full_Name (Column A)
+      data.email || '',                // Email_Address (Column B)
+      data.phone || '',                // Phone (Column C)
+      data.role || '',                 // Role (Column D)
+      data.units || '',                // Number_Units (Column E)
+      data.smsOptIn === true,          // SMS_Opt_In (Column F) - defaults to false unless explicitly opted in
+      data.smsOptInAt || '',           // SMS_Opt_In_At (Column G)
+      data.consentSource || '',        // Consent_Source (Column H), e.g. "web_signup"
+      data.consentVersion || '',       // Consent_Version (Column I)
+      new Date().toISOString()         // Timestamp (Column J)
     ];
     
     console.log('Row data to append:', JSON.stringify(rowData));
@@ -136,8 +142,13 @@ function testSubmission() {
   const testData = {
     name: 'Test User',
     email: 'test@example.com',
+    phone: '+15551234567',
     role: 'Property Manager',
-    units: '11 - 50'
+    units: '11 - 50',
+    smsOptIn: true,
+    smsOptInAt: new Date().toISOString(),
+    consentSource: 'web_signup',
+    consentVersion: '2026-08-02'
   };
   
   const mockEvent = {
@@ -163,11 +174,14 @@ function initializeSheet() {
   }
   
   // Check if headers already exist
-  const firstRow = sheet.getRange(1, 1, 1, 5).getValues()[0];
-  
+  const firstRow = sheet.getRange(1, 1, 1, 10).getValues()[0];
+
   if (!firstRow[0]) {
     // Add headers if they don't exist
-    const headers = ['Full_Name', 'Email_Address', 'Role', 'Number_Units', 'Timestamp'];
+    const headers = [
+      'Full_Name', 'Email_Address', 'Phone', 'Role', 'Number_Units',
+      'SMS_Opt_In', 'SMS_Opt_In_At', 'Consent_Source', 'Consent_Version', 'Timestamp'
+    ];
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
     sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
     Logger.log('Headers initialized successfully');
@@ -205,7 +219,7 @@ function diagnoseSetup() {
     
     // Check headers
     if (targetSheet.getLastRow() > 0) {
-      const headers = targetSheet.getRange(1, 1, 1, 5).getValues()[0];
+      const headers = targetSheet.getRange(1, 1, 1, 10).getValues()[0];
       console.log('   Current headers:', JSON.stringify(headers));
     } else {
       console.log('   ⚠️  Sheet is empty');

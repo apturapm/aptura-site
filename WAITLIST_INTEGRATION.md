@@ -79,9 +79,14 @@ User sees success message: "You're on the list!"
 |------------|----------|---------------------|
 | Full Name | `name` | Full_Name (A) |
 | Email Address | `email` | Email_Address (B) |
-| I am a... | `role` | Role (C) |
-| How many units | `units` | Number_Units (D) |
-| (automatic) | - | Timestamp (E) |
+| Phone Number (optional) | `phone` | Phone (C) |
+| I am a... | `role` | Role (D) |
+| How many units | `units` | Number_Units (E) |
+| SMS opt-in checkbox (unchecked by default, optional) | `smsOptIn` | SMS_Opt_In (F) |
+| (automatic, only set if opted in) | `smsOptInAt` | SMS_Opt_In_At (G) |
+| (automatic) | `consentSource` | Consent_Source (H) |
+| (automatic) | `consentVersion` | Consent_Version (I) |
+| (automatic) | - | Timestamp (J) |
 
 ## 🔒 Security & Privacy
 

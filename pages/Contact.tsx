@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import SmsConsentField from '../components/SmsConsentField';
+import { SMS_CONSENT_VERSION } from '../constants';
 
 // Replace this URL with your actual Google Apps Script Web App URL after deployment
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzvDkLWKWON_a1DQMQbpzaoDBNmOVPcGHIDqEv6NE-M1kLtUzbP-omasV_GTtao0qXH/exec';
@@ -7,9 +9,11 @@ const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     role: '',
     units: '',
   });
+  const [smsOptIn, setSmsOptIn] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +35,13 @@ const Contact: React.FC = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          smsOptIn,
+          smsOptInAt: smsOptIn ? new Date().toISOString() : '',
+          consentSource: 'web_signup',
+          consentVersion: SMS_CONSENT_VERSION,
+        }),
       });
 
       // Note: With 'no-cors' mode, we can't read the response
@@ -94,6 +104,10 @@ const Contact: React.FC = () => {
               <label htmlFor="email" className="block text-sm font-medium text-brand-foreground">Email Address</label>
               <input type="email" name="email" id="email" required value={formData.email} onChange={handleChange} disabled={isSubmitting} className="mt-1 block w-full bg-brand-background border-brand-border border rounded-md shadow-sm py-3 px-4 text-brand-foreground focus:outline-none focus:ring-2 focus:ring-brand-primary disabled:opacity-50" placeholder="you@example.com"/>
             </div>
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-brand-foreground">Phone Number <span className="text-brand-muted-text font-normal">(optional)</span></label>
+              <input type="tel" name="phone" id="phone" value={formData.phone} onChange={handleChange} disabled={isSubmitting} className="mt-1 block w-full bg-brand-background border-brand-border border rounded-md shadow-sm py-3 px-4 text-brand-foreground focus:outline-none focus:ring-2 focus:ring-brand-primary disabled:opacity-50" placeholder="(555) 123-4567"/>
+            </div>
              <div>
               <label htmlFor="role" className="block text-sm font-medium text-brand-foreground">I am a...</label>
                <select id="role" name="role" required value={formData.role} onChange={handleChange} disabled={isSubmitting} className="mt-1 block w-full bg-brand-background border-brand-border border rounded-md shadow-sm py-3 px-4 text-brand-foreground focus:outline-none focus:ring-2 focus:ring-brand-primary appearance-none disabled:opacity-50">
@@ -114,10 +128,14 @@ const Contact: React.FC = () => {
                  <option>201+</option>
               </select>
             </div>
+            <SmsConsentField checked={smsOptIn} onChange={setSmsOptIn} idPrefix="contact-sms-consent" />
             <div>
               <button type="submit" disabled={isSubmitting} className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-brand-primary hover:bg-brand-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-brand-secondary-bg focus:ring-brand-primary transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                 {isSubmitting ? 'Submitting...' : 'Get Early Access'}
               </button>
+              <p className="mt-2 text-xs text-brand-muted-text text-center">
+                SMS consent is optional. You can join the waitlist without opting in to text messages.
+              </p>
             </div>
           </form>
         </div>

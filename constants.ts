@@ -18,7 +18,17 @@ export const LEGAL_INFO = {
   privacyPath: '/legal/privacy',
   termsPath: '/legal/terms',
   smsPath: '/legal/sms',
+  smsOptInPath: '/sms-opt-in',
 };
+
+// SMS consent checkbox label and disclosure. Reused verbatim by the waitlist
+// form (pages/Contact.tsx) and the public opt-in proof page
+// (pages/SmsOptIn.tsx) via components/SmsConsentField.tsx so the wording
+// shown to end users and to Twilio reviewers never diverges. Bump
+// SMS_CONSENT_VERSION if this copy changes materially.
+export const SMS_CONSENT_VERSION = '2026-08-02';
+export const SMS_CONSENT_CHECKBOX_LABEL = 'I agree to receive transactional SMS messages from Aptura.';
+export const SMS_CONSENT_DISCLOSURE = `By checking this box, you agree to receive transactional SMS messages from Aptura related to your account, property management activity, maintenance, rent, lease, and other service-related updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of using Aptura.`;
 
 export const LEGAL_LINKS = [
   { href: LEGAL_INFO.privacyPath, label: 'Privacy Policy' },
